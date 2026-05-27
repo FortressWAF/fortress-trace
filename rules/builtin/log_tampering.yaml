@@ -1,0 +1,52 @@
+# File: rules/builtin/log_tampering.yaml
+rules:
+  - id: TAMPER-001
+    name: log service stopped
+    description: >
+      The system logging service (rsyslog/syslog) was stopped or killed.
+      Attackers often stop logging to cover their tracks.
+    severity: critical
+    tags: [T1070.002]
+    sources: [syslog]
+    logic: AND
+    conditions:
+      - field: message
+        operator: matches_regex
+        value: (?i)(rsyslog|syslogd|syslog-ng).*?(stopped|killed|exiting|shutdown|terminated)
+
+  - id: TAMPER-002
+    name: event log cleared
+    description: >
+      Windows event log was cleared using wevtutil or PowerShell.
+      Indicator of log tampering after compromise.
+    severity: critical
+    tags: [T1070.001]
+    sources: [syslog]
+    logic: OR
+    conditions:
+      - field: program
+        operator: contains
+        value: wevtmgmt
+      - field: program
+        operator: contains
+        value: wevtutil
+      - field: message
+        operator: contains
+        value: cleared
+
+  - id: TAMPER-003
+    name: suspicious cron modification
+    description: >
+      A cron job file was modified or replaced. Attackers often use
+      cron for persistence by adding scheduled malicious tasks.
+    severity: high
+    tags: [T1053.003]
+    sources: [syslog]
+    logic: AND
+    conditions:
+      - field: program
+        operator: equals
+        value: cron
+      - field: message
+        operator: matches_regex
+        value: (?i)(REPLACE|NEW|INSTALL|MODIFY)

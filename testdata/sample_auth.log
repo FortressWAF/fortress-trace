@@ -1,0 +1,48 @@
+# File: testdata/sample_auth.log
+Jan 15 10:00:01 server sshd[1234]: Failed password for root from 192.168.1.100 port 54321 ssh2
+Jan 15 10:00:05 server sshd[1234]: Failed password for root from 192.168.1.100 port 54322 ssh2
+Jan 15 10:00:08 server sshd[1234]: Failed password for root from 192.168.1.100 port 54323 ssh2
+Jan 15 10:00:12 server sshd[1234]: Failed password for root from 192.168.1.100 port 54324 ssh2
+Jan 15 10:00:15 server sshd[1234]: Failed password for root from 192.168.1.100 port 54325 ssh2
+Jan 15 10:00:18 server sshd[1234]: Failed password for root from 192.168.1.100 port 54326 ssh2
+Jan 15 10:00:22 server sshd[1234]: Failed password for root from 192.168.1.100 port 54327 ssh2
+Jan 15 10:00:25 server sshd[1234]: Failed password for root from 192.168.1.100 port 54328 ssh2
+Jan 15 10:00:28 server sshd[1234]: Failed password for root from 192.168.1.100 port 54329 ssh2
+Jan 15 10:00:31 server sshd[1234]: Failed password for root from 192.168.1.100 port 54330 ssh2
+Jan 15 10:01:15 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60123 ssh2
+Jan 15 10:01:17 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60124 ssh2
+Jan 15 10:01:19 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60125 ssh2
+Jan 15 10:01:21 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60126 ssh2
+Jan 15 10:01:23 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60127 ssh2
+Jan 15 10:01:25 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60128 ssh2
+Jan 15 10:01:27 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60129 ssh2
+Jan 15 10:01:29 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60130 ssh2
+Jan 15 10:01:31 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60131 ssh2
+Jan 15 10:01:33 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60132 ssh2
+Jan 15 10:01:35 server sshd[1234]: Failed password for invalid user admin from 10.0.0.50 port 60133 ssh2
+Jan 15 10:02:01 server sshd[1234]: Accepted publickey for root from 192.168.1.100 port 54331 ssh2: RSA SHA256:abc123def456
+Jan 15 10:02:05 server sshd[1234]: Received disconnect from 192.168.1.100: 11: disconnected by user
+Jan 15 10:02:10 server sshd[1234]: Connection closed by 192.168.1.100 port 54331
+Jan 15 10:05:00 server sudo: john : TTY=pts/0 ; PWD=/home/john ; USER=root ; COMMAND=/bin/su -
+Jan 15 10:05:30 server su: (to root) john on pts/0
+Jan 15 10:06:00 server sudo: alice : user NOT in sudoers; TTY=pts/1 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/apt-get install nmap
+Jan 15 10:07:00 server useradd[2345]: new user: name=backdoor, UID=1002, GID=1001, home=/home/backdoor, shell=/bin/bash
+Jan 15 10:07:30 server groupadd[2346]: new group: name=admin, GID=1002
+Jan 15 10:08:00 server usermod[2347]: add 'backdoor' to group 'sudo'
+Jan 15 10:09:00 server sshd[1234]: Failed password for bob from 192.168.2.200 port 45123 ssh2
+Jan 15 10:09:15 server sshd[1234]: Failed password for bob from 192.168.2.200 port 45124 ssh2
+Jan 15 10:09:30 server sshd[1234]: Accepted password for bob from 192.168.2.200 port 45125 ssh2
+Jan 15 10:10:00 server sshd[1234]: Failed password for invalid user test from 10.0.0.99 port 35123 ssh2
+Jan 15 10:10:05 server sshd[1234]: Failed password for invalid user test from 10.0.0.99 port 35124 ssh2
+Jan 15 10:11:00 server sshd[1234]: Failed password for root from 10.0.0.200 port 22345 ssh2
+Jan 15 10:11:05 server sshd[1234]: Failed password for root from 10.0.0.200 port 22346 ssh2
+Jan 15 10:11:10 server sshd[1234]: Failed password for root from 10.0.0.200 port 22347 ssh2
+Jan 15 10:11:15 server sshd[1234]: Failed password for root from 10.0.0.200 port 22348 ssh2
+Jan 15 10:11:20 server sshd[1234]: Failed password for root from 10.0.0.200 port 22349 ssh2
+Jan 15 10:11:25 server sshd[1234]: Accepted publickey for root from 10.0.0.200 port 22350 ssh2
+Jan 15 10:12:00 server sshd[1234]: pam_unix(sshd:auth): authentication failure; logname= uid=0 euid=0 tty=ssh ruser= rhost=192.168.3.50 user=alice
+Jan 15 10:12:30 server sshd[1234]: Failed password for alice from 192.168.3.50 port 33221 ssh2
+Jan 15 10:13:00 server sshd[1234]: Connection closed by 192.168.3.50 port 33221
+Jan 15 10:14:00 server su: pam_authenticate: Authentication failure
+Jan 15 10:15:00 server userdel[3456]: delete user 'temp_user'
+Jan 15 10:16:00 server sudo: bob : TTY=pts/2 ; PWD=/home/bob ; USER=root ; COMMAND=/bin/systemctl stop nginx

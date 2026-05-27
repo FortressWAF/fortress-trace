@@ -1,0 +1,30 @@
+# File: testdata/sample_syslog
+Jan 15 09:00:00 server kernel: [    0.000000] Linux version 6.5.0-15-generic (buildd@lcy02-amd64) (x86_64-linux-gnu-gcc)
+Jan 15 09:00:01 server kernel: [    0.000000] Command line: BOOT_IMAGE=/vmlinuz-6.5.0-15-generic root=UUID=abc123 ro quiet splash
+Jan 15 09:00:05 server kernel: [    0.123456] CPU0: Intel(R) Xeon(R) Gold 6248 CPU @ 2.50GHz
+Jan 15 09:00:10 server rsyslogd: [origin software="rsyslogd" swVersion="8.2312.0" x-pid="1234" x-info="https://www.rsyslog.com"] start
+Jan 15 09:00:15 server systemd[1]: Starting System Logging Service...
+Jan 15 09:00:20 server systemd[1]: Started System Logging Service.
+Jan 15 09:30:00 server cron[2345]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Jan 15 10:00:00 server systemd[1]: Starting Daily apt upgrade and clean activities...
+Jan 15 10:00:05 server systemd[1]: Started Daily apt upgrade and clean activities.
+Jan 15 10:15:00 server CRON[3456]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ))
+Jan 15 10:20:00 server kernel: [  100.000000] wlp2s0: associated with 00:11:22:33:44:55
+Jan 15 10:30:00 server sshd[4567]: Server listening on 0.0.0.0 port 22.
+Jan 15 10:30:01 server sshd[4567]: Server listening on :: port 22.
+Jan 15 11:00:00 server rsyslogd: [origin software="rsyslogd" swVersion="8.2312.0" x-pid="1234" x-info="https://www.rsyslog.com"] rsyslogd was stopped
+Jan 15 11:00:01 server systemd[1]: Stopping System Logging Service...
+Jan 15 11:00:02 server systemd[1]: Stopped System Logging Service.
+Jan 15 11:05:00 server rsyslogd: [origin software="rsyslogd" swVersion="8.2312.0" x-pid="5678" x-info="https://www.rsyslog.com"] start
+Jan 15 11:05:01 server systemd[1]: Starting System Logging Service...
+Jan 15 11:05:02 server systemd[1]: Started System Logging Service.
+Jan 15 12:00:00 server CRON[5678]: (root) CMD (test -x /usr/sbin/anacron || ( cd / && run-parts --report /etc/cron.daily ))
+Jan 15 12:30:00 server kernel: [  560.000000] device eth0 entered promiscuous mode
+Jan 15 12:30:05 server kernel: [  560.000010] device eth0 left promiscuous mode
+Jan 15 13:00:00 server cron[6789]: (root) REPLACE (/etc/crontab)
+Jan 15 13:00:01 server cron[6789]: (root) INSTALL (/etc/cron.d/evil_script)
+Jan 15 14:00:00 server systemd[1]: Starting Cleanup of Temporary Directories...
+Jan 15 14:00:01 server systemd[1]: Started Cleanup of Temporary Directories.
+Jan 15 15:00:00 server kernel: [  900.000000] nf_conntrack: table full, dropping packet
+Jan 15 15:30:00 server sshd[7890]: Did not receive identification string from 10.0.0.5
+Jan 15 16:00:00 server cron[8901]: (root) NEW (/etc/cron.hourly/rotate_logs)

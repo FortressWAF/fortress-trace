@@ -1,0 +1,15 @@
+# Pro commercial extension — separate repository
+/pro/
+
+# Build artifacts
+/bin/
+
+# Rust engine build output
+/rust-engine/target/
+
+# Dashboard build (pro only, but just in case)
+/dashboard/dist/
+
+# OS files
+.DS_Store
+Thumbs.db

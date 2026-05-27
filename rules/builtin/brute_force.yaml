@@ -1,0 +1,53 @@
+# File: rules/builtin/brute_force.yaml
+rules:
+  - id: SSH-BRUTE-001
+    name: SSH brute force detected
+    description: >
+      Multiple failed SSH login attempts from the same source IP within a short
+      window. Commonly precedes credential stuffing or targeted access attempts.
+    severity: high
+    tags: [T1110, T1110.001]
+    sources: [auth]
+    aggregation:
+      group_by: source_ip
+      threshold: 5
+      window: 2m
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: failed
+
+  - id: SSH-BRUTE-002
+    name: SSH username enumeration
+    description: >
+      Multiple invalid user SSH attempts from the same source IP within a short
+      window. Indicates an attacker probing for valid usernames.
+    severity: medium
+    tags: [T1110.003]
+    sources: [auth]
+    aggregation:
+      group_by: source_ip
+      threshold: 10
+      window: 5m
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: invalid_user
+
+  - id: SSH-BRUTE-003
+    name: SSH successful login after brute force
+    description: >
+      A successful SSH login from a source IP that was previously observed
+      performing failed login attempts. Correlate with SSH-BRUTE-001 hits.
+      Analyst should review the successful login context for potential
+      credential stuffing success.
+    severity: critical
+    tags: [T1110, T1078]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: accepted

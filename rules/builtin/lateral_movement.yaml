@@ -1,0 +1,56 @@
+# File: rules/builtin/lateral_movement.yaml
+rules:
+  - id: LAT-MOV-001
+    name: SSH key login after password failures
+    description: >
+      An SSH login using public key authentication was accepted.
+      If correlated with SSH-BRUTE-001 from the same source IP,
+      this could indicate successful lateral movement after credential
+      compromise.
+    severity: medium
+    tags: [T1021.004]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: accepted
+      - field: auth_method
+        operator: equals
+        value: publickey
+
+  - id: LAT-MOV-002
+    name: SSH login from remote source
+    description: >
+      An SSH login was accepted from a remote IP address.
+      Baseline detection for SSH access monitoring.
+    severity: info
+    tags: [T1021.004]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: accepted
+      - field: source_ip
+        operator: exists
+        value: ""
+
+  - id: LAT-MOV-003
+    name: SSH login spread across systems
+    description: >
+      Multiple SSH login events from the same source IP within a
+      short window, potentially indicating lateral movement.
+      Requires correlating across multiple systems' auth logs.
+    severity: high
+    tags: [T1021.004, T1570]
+    sources: [auth]
+    aggregation:
+      group_by: source_ip
+      threshold: 3
+      window: 30m
+    logic: AND
+    conditions:
+      - field: ssh_event
+        operator: equals
+        value: accepted

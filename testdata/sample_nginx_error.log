@@ -1,0 +1,21 @@
+# File: testdata/sample_nginx_error.log
+2024/01/15 09:00:00 [error] 1234#5678: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 192.168.1.10, server: example.com, request: "GET /api/backend HTTP/1.1", upstream: "http://127.0.0.1:8080/api/backend", host: "example.com"
+2024/01/15 09:00:05 [error] 1234#5678: *2 open() "/var/www/html/notfound.html" failed (2: No such file or directory), client: 192.168.1.10, server: example.com, request: "GET /notfound.html HTTP/1.1", host: "example.com"
+2024/01/15 09:00:10 [warn] 1234#5678: *3 upstream server temporarily disabled while connecting to upstream, client: 10.0.0.100, server: example.com, request: "GET /api/slow HTTP/1.1", upstream: "http://127.0.0.1:8080/api/slow", host: "example.com"
+2024/01/15 09:05:00 [error] 1234#5678: *4 recv() failed (104: Connection reset by peer) while reading response from upstream, client: 192.168.1.20, server: example.com, request: "GET /api/stream HTTP/1.1", upstream: "http://127.0.0.1:8080/api/stream", host: "example.com"
+2024/01/15 09:05:05 [crit] 1234#5678: *5 SSL handshake failed (1: error:14094410), client: 203.0.113.50, server: example.com, request: "GET /secure HTTP/1.1", host: "example.com"
+2024/01/15 09:10:00 [error] 1234#5678: *6 connect() failed (111: Connection refused) while connecting to upstream, client: 172.16.0.10, server: api.example.com, request: "GET /v1/data HTTP/1.1", upstream: "http://127.0.0.1:3000/v1/data", host: "api.example.com"
+2024/01/15 09:10:01 [error] 1234#5678: *7 connect() failed (111: Connection refused) while connecting to upstream, client: 172.16.0.10, server: api.example.com, request: "GET /v1/data HTTP/1.1", upstream: "http://127.0.0.1:3000/v1/data", host: "api.example.com"
+2024/01/15 09:10:02 [error] 1234#5678: *8 connect() failed (111: Connection refused) while connecting to upstream, client: 172.16.0.10, server: api.example.com, request: "GET /v1/data HTTP/1.1", upstream: "http://127.0.0.1:3000/v1/data", host: "api.example.com"
+2024/01/15 09:15:00 [error] 1234#5678: *9 open() "/var/www/html/forbidden.html" failed (13: Permission denied), client: 192.168.1.10, server: example.com, request: "GET /forbidden.html HTTP/1.1", host: "example.com"
+2024/01/15 09:15:01 [error] 1234#5678: *10 open() "/var/www/html/private.key" failed (13: Permission denied), client: 10.0.0.200, server: example.com, request: "GET /private.key HTTP/1.1", host: "example.com"
+2024/01/15 09:20:00 [notice] 1234#5678: *11 signal 1 (SIGHUP) received from 1234, pid: 5678, uid: 0
+2024/01/15 09:20:01 [info] 1234#5678: *11 using the "epoll" event method
+2024/01/15 09:20:02 [notice] 1234#5678: *11 start worker processes
+2024/01/15 09:25:00 [error] 1234#5678: *12 upstream time out (110: Connection timed out) while connecting to upstream, client: 198.51.100.25, server: example.com, request: "GET /api/slow HTTP/1.1", upstream: "http://127.0.0.1:8080/api/slow", host: "example.com"
+2024/01/15 09:25:01 [error] 1234#5678: *13 upstream time out (110: Connection timed out) while connecting to upstream, client: 198.51.100.25, server: example.com, request: "GET /api/slow HTTP/1.1", upstream: "http://127.0.0.1:8080/api/slow", host: "example.com"
+2024/01/15 09:30:00 [alert] 1234#5678: *14 20 worker_connections are not enough while connecting to upstream, client: 203.0.113.100, server: example.com, request: "GET / HTTP/1.0", host: "example.com"
+2024/01/15 09:35:00 [error] 1234#5678: *15 connect() failed (111: Connection refused) while connecting to upstream, client: 10.0.0.50, server: example.com, request: "GET /api/db HTTP/1.1", upstream: "http://127.0.0.1:5432/", host: "example.com"
+2024/01/15 09:40:00 [emerg] 1234#5678: *16 could not build server_names_hash, you should increase server_names_hash_bucket_size
+2024/01/15 09:45:00 [error] 1234#5678: *17 connect() failed (111: Connection refused) while connecting to upstream, client: 10.0.0.50, server: example.com, request: "GET /api/db HTTP/1.1", upstream: "http://127.0.0.1:5432/", host: "example.com"
+2024/01/15 09:45:01 [error] 1234#5678: *18 connect() failed (111: Connection refused) while connecting to upstream, client: 10.0.0.50, server: example.com, request: "GET /api/db HTTP/1.1", upstream: "http://127.0.0.1:5432/", host: "example.com"

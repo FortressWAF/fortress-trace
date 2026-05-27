@@ -1,0 +1,93 @@
+# File: rules/builtin/suspicious_nginx.yaml
+rules:
+  - id: NGINX-SCAN-001
+    name: web scanner user-agent detected
+    description: >
+      A request was made with a user-agent string matching known
+      web vulnerability scanners. May indicate reconnaissance.
+    severity: medium
+    tags: [T1595.002]
+    sources: [nginx_access]
+    logic: OR
+    conditions:
+      - field: user_agent
+        operator: matches_regex
+        value: (?i)(nikto|sqlmap|nessus|nuclei|masscan|zgrab|acunetix|netsparker|wpscan|openvas|gobuster|dirbuster|burpsuite|w3af|whatweb|armada|hydra|medusa)
+      - field: user_agent
+        operator: contains
+        value: Mozilla/5.0 (compatible; Nmap Scripting Engine)
+
+  - id: NGINX-INJECT-001
+    name: SQL injection attempt in URI
+    description: >
+      A request URI contains SQL injection patterns such as
+      UNION SELECT, OR 1=1, or time-based blind injection markers.
+    severity: high
+    tags: [T1190]
+    sources: [nginx_access]
+    logic: OR
+    conditions:
+      - field: uri
+        operator: matches_regex
+        value: (?i)(union\s+select|%\s*31\s*%\s*31|1\s*=\s*1|or\s+\d+\s*=\s*\d+|sleep\s*\(|benchmark\s*\(|waitfor\s+delay|pg_sleep|convert\(|char\(|exec\s*\()|(%27--|%3B--|\s--|'--)|(\bselect\b.*\bfrom\b)|(\bdrop\b.*\btable\b)|(\binsert\b.*\binto\b)|(\bdelete\b.*\bfrom\b))
+
+  - id: NGINX-INJECT-002
+    name: path traversal attempt
+    description: >
+      A request URI contains path traversal sequences attempting to
+      access files outside the web root.
+    severity: high
+    tags: [T1083]
+    sources: [nginx_access]
+    logic: OR
+    conditions:
+      - field: uri
+        operator: contains
+        value: ../
+      - field: uri
+        operator: contains
+        value: ..%2F
+      - field: uri
+        operator: contains
+        value: ..%5C
+      - field: uri
+        operator: contains
+        value: ..%252F
+      - field: uri
+        operator: contains
+        value: %2e%2e%2f
+      - field: uri
+        operator: contains
+        value: %2e%2e/
+
+  - id: NGINX-5XX-001
+    name: server error flood
+    description: >
+      Multiple HTTP 5xx responses from the same remote address within
+      a short window. May indicate exploitation attempts or service abuse.
+    severity: medium
+    tags: [T1499]
+    sources: [nginx_access]
+    aggregation:
+      group_by: remote_addr
+      threshold: 20
+      window: 10m
+    logic: AND
+    conditions:
+      - field: status_code
+        operator: matches_regex
+        value: ^5\d\d$
+
+  - id: NGINX-UNUSUAL-METHOD-001
+    name: unusual HTTP method
+    description: >
+      An HTTP request used a non-standard method. May indicate
+      web application firewall probing or exploitation.
+    severity: low
+    tags: [T1071.001]
+    sources: [nginx_access]
+    logic: AND
+    conditions:
+      - field: method_anomalous
+        operator: equals
+        value: "true"

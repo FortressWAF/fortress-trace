@@ -1,0 +1,60 @@
+# File: rules/builtin/privilege_escalation.yaml
+rules:
+  - id: PRIV-ESC-001
+    name: sudo denied
+    description: >
+      A user attempted to execute a command with sudo but was denied.
+      May indicate an unprivileged user attempting privilege escalation.
+    severity: medium
+    tags: [T1548.003]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: sudo_result
+        operator: equals
+        value: denied
+
+  - id: PRIV-ESC-002
+    name: su to root
+    description: >
+      A user switched to the root account using su. While sometimes
+      legitimate, this should be monitored for unauthorized use.
+    severity: medium
+    tags: [T1548]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: su_to_user
+        operator: equals
+        value: root
+
+  - id: PRIV-ESC-003
+    name: new user account created
+    description: >
+      A new user account was added to the system. Attackers often
+      create local accounts to maintain persistence.
+    severity: high
+    tags: [T1136.001]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: useradd_username
+        operator: exists
+        value: ""
+
+  - id: PRIV-ESC-004
+    name: new user with sudo access
+    description: >
+      A new user account was created and added to a privileged group.
+      Strongly indicates persistence via backdoor account creation.
+    severity: critical
+    tags: [T1136.001, T1548.003]
+    sources: [auth]
+    logic: AND
+    conditions:
+      - field: useradd_username
+        operator: exists
+        value: ""
+      - field: message
+        operator: contains
+        value: sudo
